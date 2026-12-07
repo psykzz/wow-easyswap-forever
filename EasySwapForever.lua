@@ -78,7 +78,7 @@ local function LinkForLocation(location)
     end
 
     if EquipmentManager_UnpackLocation then
-        local ok, player, bank, bags, voidStorage, slot, bag =
+        local ok, player, _, bags, voidStorage, slot, bag =
             pcall(EquipmentManager_UnpackLocation, location)
         if ok then
             if type(voidStorage) ~= "boolean" then
@@ -144,7 +144,7 @@ local function QueueBagLocation(bagID, slotID)
     local getInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
     local equipLoc
     if getInstant then
-        _, _, _, equipLoc = getInstant(info.hyperlink)
+        equipLoc = select(4, getInstant(info.hyperlink))
     end
     if not equipLoc or equipLoc == "" or WEAPON_EQUIP_LOCATIONS[equipLoc] then
         return false
@@ -176,7 +176,7 @@ local function QueueItemID(itemID)
     local getInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
     local equipLoc
     if getInstant then
-        _, _, _, equipLoc = getInstant(itemID)
+        equipLoc = select(4, getInstant(itemID))
     end
     if not equipLoc or equipLoc == "" or WEAPON_EQUIP_LOCATIONS[equipLoc] then
         return false
@@ -392,7 +392,8 @@ function FlushQueuedSwaps()
         return
     end
 
-    for slotID, request in pairs(pending) do
+    local slotID, request = next(pending)
+    if slotID then
         if CurrentSlotMatches(request) then
             pending[slotID] = nil
             Print(("%s %s."):format(

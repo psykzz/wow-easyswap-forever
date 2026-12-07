@@ -17,4 +17,5 @@ jobs:
       - name: Package and release
         uses: BigWigsMods/packager@v2
         env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY || secrets.CURSEFORGE_API_TOKEN }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

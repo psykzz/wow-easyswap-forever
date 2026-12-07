@@ -51,7 +51,11 @@ luacheck EasySwapForever.lua
 
 After loading in-game, exercise character-panel, bag, and action-bar swaps in
 combat, run `/reload`, and check BugSack/BugGrabber for errors. Push a `v*` tag
-to create a packaged GitHub release.
+to create a GitHub release and upload the package to CurseForge.
+
+The release workflow expects a repository Actions secret named `CF_API_KEY` or
+`CURSEFORGE_API_TOKEN`. GitHub secrets cannot be read or copied from another
+repository, so the token must be added once to this repository.
 
 ## License
 
