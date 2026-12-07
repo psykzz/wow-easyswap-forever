@@ -4,5 +4,6 @@
 ## Author: psykzz
 ## Version: 1.1.2
 ## Category: Inventory
+## X-Curse-Project-ID: 1860030
 
 EasySwapForever.lua

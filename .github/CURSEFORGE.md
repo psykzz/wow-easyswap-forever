@@ -1,5 +1,7 @@
 # CurseForge listing
 
+Project ID: `1860030`
+
 ## One-line summary
 
 Queue native character-panel, bag, and action-bar equipment swaps during combat, then equip as soon as combat ends.
