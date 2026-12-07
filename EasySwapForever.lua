@@ -8,6 +8,7 @@ local originalClick
 local originalContainerClick
 local containerHooked = false
 local actionHooked = false
+local FlushQueuedSwaps
 
 local Cn = C_Container or {}
 local getContainerItemLink = Cn.GetContainerItemLink or GetContainerItemLink

@@ -29,6 +29,7 @@ read_globals = {
     "GetItemInfoInstant",
     "GetInventoryItemID",
     "GetInventoryItemLink",
+    "GetInventoryItemsForSlot",
     "GuildBankFrame",
     "hooksecurefunc",
     "InCombatLockdown",
@@ -59,6 +60,7 @@ read_globals = {
     "UnitChannelInfo",
     "UnitIsDeadOrGhost",
     "UseContainerItem",
+    "wipe",
 }
 
 globals = {
