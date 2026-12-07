@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Easy Swap |cff2fd5c5Forever|r
+## Notes: Queues character-panel, bag, and action-bar equipment swaps during combat.
+## Author: psykzz
+## Version: 1.1.2
+## Category: Inventory
+
+EasySwapForever.lua
