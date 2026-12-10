@@ -2,7 +2,7 @@
 ## Title: Easy Swap |cff2fd5c5Forever|r
 ## Notes: Queues character-panel, bag, and action-bar equipment swaps during combat.
 ## Author: psykzz
-## Version: 1.1.4
+## Version: 1.1.5
 ## Category: Inventory
 ## X-Curse-Project-ID: 1860030
 

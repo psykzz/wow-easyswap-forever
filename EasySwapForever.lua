@@ -40,17 +40,31 @@ local function CanEquipInCombat(slotID)
     return INVSLOTS_EQUIPABLE_IN_COMBAT and INVSLOTS_EQUIPABLE_IN_COMBAT[slotID]
 end
 
-local WEAPON_EQUIP_LOCATIONS = {
-    INVTYPE_2HWEAPON = true,
-    INVTYPE_HOLDABLE = true,
-    INVTYPE_RANGED = true,
-    INVTYPE_RANGEDRIGHT = true,
-    INVTYPE_SHIELD = true,
-    INVTYPE_THROWN = true,
-    INVTYPE_WEAPON = true,
-    INVTYPE_WEAPONMAINHAND = true,
-    INVTYPE_WEAPONOFFHAND = true,
+local COMBAT_LOCKED_EQUIP_LOCATIONS = {
+    INVTYPE_BODY = true,
+    INVTYPE_CHEST = true,
+    INVTYPE_CLOAK = true,
+    INVTYPE_FEET = true,
+    INVTYPE_FINGER = true,
+    INVTYPE_HAND = true,
+    INVTYPE_HEAD = true,
+    INVTYPE_LEGS = true,
+    INVTYPE_NECK = true,
+    INVTYPE_ROBE = true,
+    INVTYPE_SHOULDER = true,
+    INVTYPE_TABARD = true,
+    INVTYPE_TRINKET = true,
+    INVTYPE_WAIST = true,
+    INVTYPE_WRIST = true,
 }
+
+local function IsCombatLockedGear(item)
+    if not item then return false end
+    local getInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
+    if not getInstant then return false end
+    local equipLoc = select(4, getInstant(item))
+    return equipLoc ~= nil and COMBAT_LOCKED_EQUIP_LOCATIONS[equipLoc] == true
+end
 
 local function LinkForLocation(location)
     if type(location) == "table" then
@@ -140,12 +154,7 @@ local function QueueBagLocation(bagID, slotID)
     local info = ContainerItemInfo(bagID, slotID)
     if not info or not info.itemID or not info.hyperlink then return false end
 
-    local getInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
-    local equipLoc
-    if getInstant then
-        equipLoc = select(4, getInstant(info.hyperlink))
-    end
-    if not equipLoc or equipLoc == "" or WEAPON_EQUIP_LOCATIONS[equipLoc] then
+    if not IsCombatLockedGear(info.hyperlink) then
         return false
     end
 
@@ -170,14 +179,7 @@ local function QueueBagItem(button)
 end
 
 local function QueueItemID(itemID)
-    if not itemID then return false end
-
-    local getInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
-    local equipLoc
-    if getInstant then
-        equipLoc = select(4, getInstant(itemID))
-    end
-    if not equipLoc or equipLoc == "" or WEAPON_EQUIP_LOCATIONS[equipLoc] then
+    if not IsCombatLockedGear(itemID) then
         return false
     end
     if getInventoryItemID then
