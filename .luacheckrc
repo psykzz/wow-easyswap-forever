@@ -8,6 +8,7 @@ read_globals = {
     "C_Item",
     "C_Timer",
     "ChallengesKeystoneFrame",
+    "ContainerFrameItemButton_OnClick",
     "CreateFrame",
     "CursorHasItem",
     "DEFAULT_CHAT_FRAME",
@@ -64,7 +65,6 @@ read_globals = {
 }
 
 globals = {
-    "ContainerFrameItemButton_OnClick",
     "SLASH_EASYSWAPFOREVER1",
     "SLASH_EASYSWAPFOREVER2",
     "SlashCmdList",

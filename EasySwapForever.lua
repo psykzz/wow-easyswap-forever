@@ -5,7 +5,6 @@ local pending = {}
 local pendingBagItem
 local retryScheduled = false
 local originalClick
-local originalContainerClick
 local containerHooked = false
 local actionHooked = false
 local FlushQueuedSwaps
@@ -164,7 +163,7 @@ local function QueueBagLocation(bagID, slotID)
 end
 
 local function QueueBagItem(button)
-    if not IsNormalBagUseContext() or not button.GetBagID or not button.GetID then
+    if not button or not IsNormalBagUseContext() or not button.GetBagID or not button.GetID then
         return false
     end
     return QueueBagLocation(button:GetBagID(), button:GetID())
@@ -460,17 +459,16 @@ local function InstallHook()
         settings.EasySwapForeverHooked = true
     end
 
-    if ContainerFrameItemButton_OnClick and not containerHooked then
-        originalContainerClick = ContainerFrameItemButton_OnClick
-        ContainerFrameItemButton_OnClick = function(button, mouseButton, ...)
-            if IsInCombat()
-                and mouseButton == "RightButton"
-                and QueueBagItem(button) then
+    if ContainerFrameItemButton_OnClick
+        and hooksecurefunc
+        and not containerHooked then
+        containerHooked = true
+        hooksecurefunc("ContainerFrameItemButton_OnClick", function(button, mouseButton)
+            if not IsInCombat() or mouseButton ~= "RightButton" then
                 return
             end
-            return originalContainerClick(button, mouseButton, ...)
-        end
-        containerHooked = true
+            QueueBagItem(button)
+        end)
     end
 
     if SecureActionButton_OnClick
